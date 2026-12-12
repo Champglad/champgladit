@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -134,7 +135,7 @@ function getAvailability(status: Product["stock_status"]) {
 
 function getAvailabilityStyle(status: Product["stock_status"]) {
   const styles: Record<Product["stock_status"], string> = {
-    in_stock: "bg-green-50 text-green-700",
+    in_stock: "bg-emerald-50 text-emerald-700",
     limited_stock: "bg-amber-50 text-amber-700",
     supplier_verification: "bg-blue-50 text-blue-700",
     special_order: "bg-purple-50 text-purple-700",
@@ -253,95 +254,108 @@ export default function ProductCatalogue() {
   };
 
   return (
-    <section id="shop" className="bg-[#F5F8F8] py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section
+      id="shop"
+      className="scroll-mt-24 bg-[#F6F8F7] py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Marketplace introduction */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.2em] text-[#009E92]">
               TECHNOLOGY MARKETPLACE
             </p>
-            <h2 className="mt-4 text-3xl font-black tracking-tight text-[#0B0F12] sm:text-5xl">
+
+            <h2 className="mt-3 max-w-2xl text-3xl font-black tracking-tight text-[#172321] sm:text-4xl lg:text-5xl">
               Find the technology you need.
             </h2>
-            <p className="mt-4 max-w-xl leading-7 text-gray-600">
+
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#687570] sm:text-base">
               Browse laptops, phones, accessories and replacement parts.
               Choose a product to view its details and available ordering
               options.
             </p>
           </div>
+
           <Link
             href="#contact"
-            className="shrink-0 text-sm font-bold text-[#009E92] hover:underline"
+            className="w-fit shrink-0 text-sm font-bold text-[#008F84] transition hover:text-[#006F67]"
           >
             Contact us about a product →
           </Link>
         </div>
 
-        <div className="mt-10">
+        {/* Search and availability controls */}
+        <div className="mt-9 border-y border-[#E1E9E5] py-5">
           <label htmlFor="product-search" className="sr-only">
             Search products
           </label>
-          <div className="relative">
-            <input
-              id="product-search"
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search products, brands, models or SKU..."
-              className="w-full rounded-xl border border-gray-200 bg-white px-5 py-4 text-sm text-[#0B0F12] outline-none transition placeholder:text-gray-400 focus:border-[#00B3A4] focus:ring-2 focus:ring-[#00B3A4]/10"
-            />
-            {search && (
+
+          <input
+            id="product-search"
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search products, brands, models or SKU..."
+            className="w-full min-w-0 border-0 bg-transparent py-3 text-sm text-[#172321] outline-none placeholder:text-[#8A9691] focus:ring-0 sm:text-base"
+          />
+
+          <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2">
+            <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-[#89948F]">
+              Availability
+            </span>
+
+            {filters.map((item) => (
+              <button
+                key={item.value}
+                type="button"
+                onClick={() => setFilter(item.value)}
+                aria-pressed={filter === item.value}
+                className={`rounded-full px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
+                  filter === item.value
+                    ? "bg-[#087F75] text-white"
+                    : "bg-[#EAF0ED] text-[#53615B] hover:bg-[#DDE9E4] hover:text-[#172321]"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+
+            {(search || filter !== "all" || selectedCategoryId) && (
               <button
                 type="button"
-                onClick={() => setSearch("")}
-                aria-label="Clear search"
-                className="absolute right-5 top-1/2 -translate-y-1/2 text-sm font-semibold text-gray-500 hover:text-[#009E92]"
+                onClick={clearFilters}
+                className="ml-auto px-2 py-2 text-xs font-semibold text-[#008F84] hover:underline"
               >
-                Clear
+                Clear filters
               </button>
             )}
           </div>
         </div>
 
-        {/* Availability filters are separate from product categories. */}
-        <div className="mt-6 flex flex-wrap gap-3">
-          {filters.map((item) => (
-            <button
-              key={item.value}
-              type="button"
-              onClick={() => setFilter(item.value)}
-              aria-pressed={filter === item.value}
-              className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
-                filter === item.value
-                  ? "border-[#00B3A4] bg-[#00B3A4] text-white"
-                  : "border-gray-200 bg-white text-gray-600 hover:border-[#00B3A4] hover:text-[#009E92]"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Laptop spare-parts category cards */}
-        <div className="mt-14">
+        {/* Spare-parts category navigation */}
+        <div className="mt-12 sm:mt-14">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-[#009E92]">
                 LAPTOP SPARE PARTS
               </p>
-              <h3 className="mt-2 text-2xl font-black tracking-tight text-[#0B0F12] sm:text-3xl">
+
+              <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#172321] sm:text-3xl">
                 What part are you looking for?
               </h3>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-gray-600">
-                Select a part category to see available options. Compare the
-                listed brand, model, compatibility and price.
+
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-[#687570]">
+                Select a category to find compatible replacement parts and
+                available options.
               </p>
             </div>
+
             {selectedCategoryId && (
               <button
                 type="button"
                 onClick={() => setSelectedCategoryId(null)}
-                className="shrink-0 text-sm font-bold text-[#009E92] hover:underline"
+                className="w-fit text-sm font-bold text-[#008F84] hover:underline"
               >
                 Show all products
               </button>
@@ -349,9 +363,9 @@ export default function ProductCatalogue() {
           </div>
 
           {sparePartCategories.length > 0 ? (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 border-y border-[#E1E9E5] sm:grid-cols-4">
               {sparePartCategories.map(
-                ({ category, title, description, Icon }) => {
+                ({ category, title, description, Icon }, index) => {
                   const isSelected = selectedCategoryId === category.id;
 
                   return (
@@ -364,29 +378,40 @@ export default function ProductCatalogue() {
                         )
                       }
                       aria-pressed={isSelected}
-                      className={`group flex min-h-48 flex-col rounded-2xl border bg-white p-5 text-left transition duration-200 hover:-translate-y-1 hover:shadow-lg ${
-                        isSelected
-                          ? "border-[#00B3A4] ring-2 ring-[#00B3A4]/15"
-                          : "border-gray-200 hover:border-[#00B3A4]/60"
+                      aria-label={`${title}: ${description}`}
+                      className={`group flex min-w-0 items-start gap-3 py-5 text-left transition sm:px-4 ${
+                        index % 2 === 0 ? "pr-3" : "pl-3"
+                      } ${
+                        index >= 2 ? "border-t border-[#E1E9E5] sm:border-t-0" : ""
+                      } ${
+                        index > 0 ? "sm:border-l sm:border-[#E1E9E5]" : ""
+                      } ${
+                        isSelected ? "text-[#007F75]" : "text-[#53615B]"
                       }`}
                     >
-                      <div className="flex h-20 w-full items-center justify-center rounded-xl bg-[#E8F8F6] text-[#009E92] transition group-hover:bg-[#DDF5F1]">
-                        <Icon
-                          aria-hidden="true"
-                          size={42}
-                          strokeWidth={1.6}
-                        />
-                      </div>
-                      <span className="mt-4 text-base font-bold text-[#0B0F12]">
-                        {title}
-                      </span>
-                      <span className="mt-1 text-sm leading-5 text-gray-500">
-                        {description}
-                      </span>
-                      <span className="mt-4 text-xs font-bold text-[#009E92]">
-                        {isSelected
-                          ? "Selected — showing products"
-                          : "Browse category →"}
+                      <Icon
+                        aria-hidden="true"
+                        size={21}
+                        strokeWidth={1.7}
+                        className={`mt-0.5 shrink-0 ${
+                          isSelected
+                            ? "text-[#008F84]"
+                            : "text-[#87948E] group-hover:text-[#008F84]"
+                        }`}
+                      />
+
+                      <span className="min-w-0">
+                        <span className="block text-sm font-bold leading-5 text-[#172321] transition group-hover:text-[#008F84]">
+                          {title}
+                        </span>
+
+                        <span className="mt-1 hidden text-xs leading-5 text-[#7A8781] sm:block">
+                          {description}
+                        </span>
+
+                        <span className="mt-2 block text-[11px] font-semibold text-[#008F84]">
+                          {isSelected ? "Selected" : "Browse →"}
+                        </span>
                       </span>
                     </button>
                   );
@@ -396,59 +421,66 @@ export default function ProductCatalogue() {
           ) : (
             !loading &&
             !error && (
-              <p className="mt-5 rounded-xl border border-gray-200 bg-white p-5 text-sm text-gray-500">
+              <p className="mt-5 text-sm text-[#687570]">
                 Spare-part categories are not available right now.
               </p>
             )
           )}
         </div>
 
+        {/* Loading */}
         {loading && (
           <div className="py-24 text-center">
-            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-gray-200 border-t-[#00B3A4]" />
-            <p className="mt-5 text-sm text-gray-500">
+            <div className="mx-auto h-9 w-9 animate-spin rounded-full border-4 border-[#DDE8E3] border-t-[#009E92]" />
+            <p className="mt-5 text-sm text-[#687570]">
               Loading our product catalogue...
             </p>
           </div>
         )}
 
+        {/* Error */}
         {!loading && error && (
-          <div className="mt-10 rounded-2xl border border-red-200 bg-red-50 p-8 text-center">
+          <div className="mt-10 border-y border-red-200 py-10 text-center">
             <p className="font-semibold text-red-700">{error}</p>
+
             <button
               type="button"
               onClick={refreshCatalogue}
-              className="mt-5 rounded-lg bg-[#0B0F12] px-6 py-3 text-sm font-bold text-white hover:bg-[#00A99B]"
+              className="mt-5 rounded-lg bg-[#172321] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#087F75]"
             >
               Try again
             </button>
           </div>
         )}
 
+        {/* Empty results */}
         {!loading && !error && filteredProducts.length === 0 && (
-          <div className="mt-10 rounded-2xl border border-gray-200 bg-white px-6 py-20 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F8F6] text-2xl text-[#009E92]">
+          <div className="mt-10 border-y border-[#E1E9E5] px-4 py-16 text-center sm:py-20">
+            <div className="text-3xl text-[#009E92]" aria-hidden="true">
               ⌕
             </div>
-            <h3 className="mt-5 text-xl font-bold text-[#0B0F12]">
+
+            <h3 className="mt-4 text-xl font-bold text-[#172321]">
               {products.length === 0
                 ? "Our catalogue is being updated."
                 : selectedCategory
                   ? `No ${selectedCategory.name.toLowerCase()} listed yet.`
                   : "No matching products found."}
             </h3>
-            <p className="mt-3 text-sm leading-6 text-gray-500">
+
+            <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#687570]">
               {products.length === 0
                 ? "Please contact our team to check product availability."
                 : selectedCategory
                   ? "We are still adding products in this category. Contact our team if you need a specific replacement part."
                   : "Try another search term, category or availability filter."}
             </p>
+
             {(search || filter !== "all" || selectedCategoryId) && (
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-5 text-sm font-bold text-[#009E92] underline"
+                className="mt-5 text-sm font-bold text-[#008F84] underline"
               >
                 Clear all filters
               </button>
@@ -456,45 +488,48 @@ export default function ProductCatalogue() {
           </div>
         )}
 
+        {/* Product results */}
         {!loading && !error && filteredProducts.length > 0 && (
           <>
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
+            <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h3 className="text-xl font-black text-[#0B0F12]">
+                <h3 className="text-xl font-bold tracking-tight text-[#172321] sm:text-2xl">
                   {selectedCategory
                     ? selectedCategory.name
                     : "Available products"}
                 </h3>
-                <p className="mt-1 text-sm text-gray-500">
+
+                <p className="mt-1 text-sm text-[#78847E]">
                   Showing{" "}
-                  <strong className="text-[#0B0F12]">
+                  <strong className="text-[#172321]">
                     {filteredProducts.length}
                   </strong>{" "}
                   of {products.length} products
                 </p>
               </div>
+
               {search && (
-                <p className="text-sm text-gray-500">
+                <p className="break-all text-xs text-[#687570] sm:text-sm">
                   Search: <strong>{search}</strong>
                 </p>
               )}
             </div>
 
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map((product) => {
                 const mainImage = product.images?.[0];
 
                 return (
                   <article
                     key={product.id}
-                    className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-[#00B3A4]/50 hover:shadow-xl"
+                    className="group flex min-w-0 flex-col border-b border-[#E1E9E5] pb-5"
                   >
                     <Link
                       href={`/products/${product.slug}`}
                       aria-label={`View ${product.name}`}
                       className="block"
                     >
-                      <div className="relative aspect-[4/3] overflow-hidden bg-[#F0F2F3]">
+                      <div className="relative aspect-square overflow-hidden bg-[#EDF1EF] sm:aspect-[4/3]">
                         {mainImage ? (
                           <Image
                             src={mainImage.url}
@@ -504,57 +539,65 @@ export default function ProductCatalogue() {
                             }
                             fill
                             unoptimized
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                            className="object-contain p-4 transition duration-500 group-hover:scale-105"
+                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                            className="object-contain p-3 transition duration-500 group-hover:scale-105 sm:p-5"
                           />
                         ) : (
-                          <div className="flex h-full flex-col items-center justify-center gap-3 text-gray-400">
-                            <span className="text-4xl">▧</span>
-                            <span className="text-sm font-medium">
+                          <div className="flex h-full flex-col items-center justify-center gap-2 text-[#9AA59F]">
+                            <span className="text-3xl" aria-hidden="true">
+                              ▧
+                            </span>
+                            <span className="px-2 text-center text-xs">
                               Product image coming soon
                             </span>
                           </div>
                         )}
-                        <span className="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-semibold text-gray-700 shadow-sm">
+
+                        <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-1 text-[10px] font-semibold text-[#53615B] shadow-sm sm:left-3 sm:top-3 sm:px-3 sm:text-xs">
                           {getCondition(product.condition)}
                         </span>
                       </div>
                     </Link>
 
-                    <div className="flex flex-1 flex-col p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#009E92]">
+                    <div className="flex flex-1 flex-col pt-3 sm:pt-4">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#008F84] sm:text-xs">
                         {product.brand || "Technology"}
                       </p>
+
                       <Link href={`/products/${product.slug}`}>
-                        <h3 className="mt-2 line-clamp-2 min-h-12 text-base font-bold text-[#0B0F12] transition group-hover:text-[#009E92]">
+                        <h3 className="mt-1 line-clamp-2 text-sm font-bold leading-5 text-[#172321] transition group-hover:text-[#008F84] sm:text-base sm:leading-6">
                           {product.name}
                         </h3>
                       </Link>
+
                       {product.short_description && (
-                        <p className="mt-2 line-clamp-2 min-h-12 text-sm leading-6 text-gray-500">
+                        <p className="mt-2 hidden line-clamp-2 text-sm leading-6 text-[#7A8781] sm:block">
                           {product.short_description}
                         </p>
                       )}
-                      <div className="mt-auto border-t border-gray-100 pt-4">
-                        <p className="text-xl font-black text-[#0B0F12]">
+
+                      <div className="mt-auto pt-4">
+                        <p className="text-base font-black tracking-tight text-[#172321] sm:text-xl">
                           {formatPrice(
                             Number(product.selling_price),
                             product.currency
                           )}
                         </p>
+
                         <span
-                          className={`mt-3 inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ${getAvailabilityStyle(
+                          className={`mt-2 inline-flex max-w-full rounded-full px-2 py-1 text-[10px] font-semibold leading-4 sm:px-3 sm:text-xs ${getAvailabilityStyle(
                             product.stock_status
                           )}`}
                         >
                           {getAvailability(product.stock_status)}
                         </span>
                       </div>
+
                       <Link
                         href={`/products/${product.slug}`}
-                        className="mt-5 block rounded-lg bg-[#0B0F12] px-4 py-3 text-center text-sm font-bold text-white transition hover:bg-[#00A99B]"
+                        className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-[#CBD8D1] px-3 py-2.5 text-xs font-bold text-[#34443D] transition hover:border-[#008F84] hover:bg-[#E8F6F3] hover:text-[#007F75] sm:text-sm"
                       >
-                        View product →
+                        View product <span aria-hidden="true">→</span>
                       </Link>
                     </div>
                   </article>
