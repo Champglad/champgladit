@@ -520,7 +520,7 @@ export default async function ComputerVillagePage({
     <main className="min-h-screen overflow-x-hidden bg-[#f7f9f7] text-[#172321]">
       {/* Brand strip */}
       <div className="bg-[#101a18] px-4 py-2 text-center text-[9px] font-bold tracking-[0.19em] text-[#b8cbc3] sm:text-[10px]">
-        CHAMPGLADTECH PRESENTS
+        IDEYCV PRESENTS
         <span className="mx-2 text-[#00b3a4]">·</span>
         COMPUTER VILLAGE COMMUNITY HUB
       </div>
@@ -531,10 +531,10 @@ export default async function ComputerVillagePage({
           <Link
             href="/computer-village"
             className="shrink-0"
-            aria-label="Computer Village Hub home"
+            aria-label="IDEYCV Computer Village Hub home"
           >
             <span className="block text-lg font-black tracking-tight text-[#15221e]">
-              CHAMPGLAD<span className="text-[#009e92]">TECH</span>
+              IDEY<span className="text-[#009e92]">CV</span>
             </span>
             <span className="block text-[9px] font-bold tracking-[0.17em] text-[#74817b]">
               COMPUTER VILLAGE HUB
@@ -768,7 +768,7 @@ export default async function ComputerVillagePage({
                       href="/"
                       className="rounded-lg border border-white/25 px-6 py-3.5 text-xs font-bold text-white transition hover:border-[#39c7b8] hover:text-[#55d4c7] sm:text-sm"
                     >
-                      Visit ChampgladTech
+                      Visit IDEYCV
                     </Link>
                   </div>
                 </div>
@@ -1058,7 +1058,7 @@ export default async function ComputerVillagePage({
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>
             <p className="font-black tracking-tight text-white">
-              CHAMPGLAD<span className="text-[#39c7b8]">TECH</span>
+              IDEY<span className="text-[#39c7b8]">CV</span>
             </p>
 
             <p className="mt-2 text-[10px] text-[#91a39a]">
@@ -1089,7 +1089,7 @@ export default async function ComputerVillagePage({
         </div>
 
         <div className="mx-auto mt-7 max-w-7xl border-t border-white/10 pt-5 text-[10px] text-[#81938a]">
-          © 2026 Champglad ICT Services Limited. All rights reserved.
+          © 2026 IDEYCV. All rights reserved. Operated by Champglad ICT Services Limited.
         </div>
       </footer>
     </main>

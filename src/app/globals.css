@@ -4,21 +4,34 @@
 :root {
   color-scheme: light;
 
-  --background: #f6f8f7;
-  --foreground: #172321;
+  /* IDEYCV official brand colours */
+  --brand-navy: #0B2D5B;
+  --brand-steel: #8F9AA1;
+  --brand-green: #68B82E;
+  --brand-white: #FFFFFF;
 
-  --surface: #ffffff;
-  --surface-muted: #eef3f1;
+  /* Global interface colours */
+  --background: #F7F9FA;
+  --foreground: #172536;
 
-  --muted: #687570;
-  --border: #e3eae7;
+  --surface: #FFFFFF;
+  --surface-muted: #F0F3F5;
 
-  --primary: #009e92;
-  --primary-hover: #007f76;
-  --primary-soft: #e8f6f3;
+  --muted: #687783;
+  --border: #E1E7EB;
 
-  --danger: #dc3545;
-  --success: #16866f;
+  /* Primary brand system */
+  --primary: var(--brand-navy);
+  --primary-hover: #082247;
+  --primary-soft: #EAF0F7;
+
+  /* Secondary accent */
+  --accent: var(--brand-green);
+  --accent-hover: #579B25;
+  --accent-soft: #F0F7E9;
+
+  --danger: #DC3545;
+  --success: #438C27;
 
   --radius-card: 16px;
 }
@@ -36,6 +49,10 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -83,12 +100,12 @@ video {
 }
 
 ::selection {
-  background: rgba(0, 158, 146, 0.18);
-  color: #172321;
+  background: rgba(104, 184, 46, 0.25);
+  color: var(--brand-navy);
 }
 
 :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand-green);
   outline-offset: 3px;
 }
 

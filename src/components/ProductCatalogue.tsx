@@ -3,7 +3,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BatteryCharging, Keyboard, Monitor, PlugZap } from "lucide-react";
+import {
+  BatteryCharging,
+  Keyboard,
+  Monitor,
+  PlugZap,
+  ShoppingBag,
+  Truck,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 type ProductImage = {
@@ -64,24 +71,28 @@ const sparePartCategoryCards = [
   {
     slug: "laptop-batteries",
     title: "Laptop Batteries",
+    tagline: "Reliable power. The right fit.",
     description: "Replacement batteries for supported laptop models.",
     Icon: BatteryCharging,
   },
   {
     slug: "laptop-keyboards",
     title: "Laptop Keyboards",
+    tagline: "The right fit for your laptop.",
     description: "Find replacement keyboards by brand and model.",
     Icon: Keyboard,
   },
   {
     slug: "laptop-screens",
     title: "Laptop Screens",
-    description: "Browse compatible laptop display replacements.",
+    tagline: "Clear displays. Quality choices.",
+    description: "Browse new and used compatible display replacements.",
     Icon: Monitor,
   },
   {
     slug: "laptop-chargers",
     title: "Laptop Chargers",
+    tagline: "Dependable power for your device.",
     description: "Chargers and power adapters for different laptops.",
     Icon: PlugZap,
   },
@@ -125,7 +136,7 @@ function getAvailability(status: Product["stock_status"]) {
   const labels: Record<Product["stock_status"], string> = {
     in_stock: "In stock",
     limited_stock: "Limited availability",
-    supplier_verification: "Available from supplier",
+    supplier_verification: "Confirm with seller",
     special_order: "Special order",
     out_of_stock: "Currently unavailable",
   };
@@ -148,7 +159,7 @@ function getAvailabilityStyle(status: Product["stock_status"]) {
 function getCondition(condition: Product["condition"]) {
   const labels = {
     new: "Brand new",
-    used: "UK Used",
+    used: "Used",
     refurbished: "Refurbished",
   };
 
@@ -259,21 +270,22 @@ export default function ProductCatalogue() {
       className="scroll-mt-24 bg-[#F6F8F7] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Marketplace introduction */}
+        {/* Catalogue introduction */}
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-bold tracking-[0.2em] text-[#009E92]">
-              TECHNOLOGY MARKETPLACE
+              IDEYCV PRODUCT DISCOVERY
             </p>
 
             <h2 className="mt-3 max-w-2xl text-3xl font-black tracking-tight text-[#172321] sm:text-4xl lg:text-5xl">
-              Find the technology you need.
+              Find what you need. Buy with confidence.
             </h2>
 
             <p className="mt-4 max-w-xl text-sm leading-7 text-[#687570] sm:text-base">
-              Browse laptops, phones, accessories and replacement parts.
-              Choose a product to view its details and available ordering
-              options.
+              Explore laptops, phones, accessories and replacement parts
+              available from Computer Village businesses. Compare product
+              conditions, prices and stated warranty terms before making
+              your decision.
             </p>
           </div>
 
@@ -281,9 +293,51 @@ export default function ProductCatalogue() {
             href="#contact"
             className="w-fit shrink-0 text-sm font-bold text-[#008F84] transition hover:text-[#006F67]"
           >
-            Contact us about a product →
+            Need help finding a product? →
           </Link>
         </div>
+
+        {/* Purchasing options */}
+        <div className="mt-10 grid gap-6 border-y border-[#DDE7E2] py-7 sm:grid-cols-2 sm:gap-10">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-white text-[#087F75]">
+              <ShoppingBag size={21} />
+            </div>
+
+            <div>
+              <h3 className="text-base font-bold text-[#172321]">
+                Visit the seller
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-[#687570]">
+                Prefer to inspect a product yourself? Explore the listing
+                and its details, then contact us if you need help locating
+                the participating business.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-white text-[#087F75]">
+              <Truck size={21} />
+            </div>
+
+            <div>
+              <h3 className="text-base font-bold text-[#172321]">
+                Request assisted purchasing
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-[#687570]">
+                Can't visit Computer Village? Ask us to confirm availability,
+                coordinate procurement and arrange dispatch to your address.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="mt-4 text-xs leading-5 text-[#78847E]">
+          Installation, repairs and additional accessories can be requested
+          separately. Their prices and any dispatch charges will be agreed
+          with you before proceeding.
+        </p>
 
         {/* Search and availability controls */}
         <div className="mt-9 border-y border-[#E1E9E5] py-5">
@@ -333,7 +387,7 @@ export default function ProductCatalogue() {
           </div>
         </div>
 
-        {/* Spare-parts category navigation */}
+        {/* Spare-parts categories */}
         <div className="mt-12 sm:mt-14">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
@@ -342,12 +396,13 @@ export default function ProductCatalogue() {
               </p>
 
               <h3 className="mt-2 text-2xl font-bold tracking-tight text-[#172321] sm:text-3xl">
-                What part are you looking for?
+                Find the right replacement.
               </h3>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-[#687570]">
-                Select a category to find compatible replacement parts and
-                available options.
+                Browse available replacement parts by category. Check
+                compatibility, product condition, price and warranty
+                information before ordering.
               </p>
             </div>
 
@@ -365,7 +420,7 @@ export default function ProductCatalogue() {
           {sparePartCategories.length > 0 ? (
             <div className="mt-5 grid grid-cols-2 border-y border-[#E1E9E5] sm:grid-cols-4">
               {sparePartCategories.map(
-                ({ category, title, description, Icon }, index) => {
+                ({ category, title, tagline, description, Icon }, index) => {
                   const isSelected = selectedCategoryId === category.id;
 
                   return (
@@ -382,7 +437,9 @@ export default function ProductCatalogue() {
                       className={`group flex min-w-0 items-start gap-3 py-5 text-left transition sm:px-4 ${
                         index % 2 === 0 ? "pr-3" : "pl-3"
                       } ${
-                        index >= 2 ? "border-t border-[#E1E9E5] sm:border-t-0" : ""
+                        index >= 2
+                          ? "border-t border-[#E1E9E5] sm:border-t-0"
+                          : ""
                       } ${
                         index > 0 ? "sm:border-l sm:border-[#E1E9E5]" : ""
                       } ${
@@ -403,6 +460,10 @@ export default function ProductCatalogue() {
                       <span className="min-w-0">
                         <span className="block text-sm font-bold leading-5 text-[#172321] transition group-hover:text-[#008F84]">
                           {title}
+                        </span>
+
+                        <span className="mt-1 block text-[11px] font-semibold leading-4 text-[#008F84]">
+                          {tagline}
                         </span>
 
                         <span className="mt-1 hidden text-xs leading-5 text-[#7A8781] sm:block">
@@ -518,6 +579,7 @@ export default function ProductCatalogue() {
             <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4">
               {filteredProducts.map((product) => {
                 const mainImage = product.images?.[0];
+                const unavailable = product.stock_status === "out_of_stock";
 
                 return (
                   <article
@@ -577,15 +639,37 @@ export default function ProductCatalogue() {
                       )}
 
                       <div className="mt-auto pt-4">
-                        <p className="text-base font-black tracking-tight text-[#172321] sm:text-xl">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-[#89948F]">
+                          Listed price
+                        </p>
+
+                        <p className="mt-1 text-base font-black tracking-tight text-[#172321] sm:text-xl">
                           {formatPrice(
                             Number(product.selling_price),
                             product.currency
                           )}
                         </p>
 
+                        {product.warranty_text && (
+                          <div className="mt-3 border-l-2 border-emerald-500 bg-emerald-50 px-3 py-2">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-800">
+                              Warranty information
+                            </p>
+                            <p className="mt-0.5 text-xs font-semibold leading-5 text-emerald-900">
+                              {product.warranty_text}
+                            </p>
+                          </div>
+                        )}
+
+                        {!product.warranty_text && (
+                          <p className="mt-3 text-[11px] leading-5 text-[#89948F]">
+                            Warranty information not specified. Please
+                            confirm with the seller.
+                          </p>
+                        )}
+
                         <span
-                          className={`mt-2 inline-flex max-w-full rounded-full px-2 py-1 text-[10px] font-semibold leading-4 sm:px-3 sm:text-xs ${getAvailabilityStyle(
+                          className={`mt-3 inline-flex max-w-full rounded-full px-2 py-1 text-[10px] font-semibold leading-4 sm:px-3 sm:text-xs ${getAvailabilityStyle(
                             product.stock_status
                           )}`}
                         >
@@ -597,8 +681,17 @@ export default function ProductCatalogue() {
                         href={`/products/${product.slug}`}
                         className="mt-4 inline-flex w-full items-center justify-center gap-2 border border-[#CBD8D1] px-3 py-2.5 text-xs font-bold text-[#34443D] transition hover:border-[#008F84] hover:bg-[#E8F6F3] hover:text-[#007F75] sm:text-sm"
                       >
-                        View product <span aria-hidden="true">→</span>
+                        View product details <span aria-hidden="true">→</span>
                       </Link>
+
+                      {!unavailable && (
+                        <Link
+                          href="#contact"
+                          className="mt-2 inline-flex w-full items-center justify-center gap-2 bg-[#087F75] px-3 py-2.5 text-xs font-bold text-white transition hover:bg-[#066B63] sm:text-sm"
+                        >
+                          Request assisted purchase
+                        </Link>
+                      )}
                     </div>
                   </article>
                 );
@@ -606,6 +699,33 @@ export default function ProductCatalogue() {
             </div>
           </>
         )}
+
+        {/* Customer confidence and ordering information */}
+        <div className="mt-16 border-t border-[#DDE7E2] pt-8 sm:mt-20">
+          <h3 className="text-xl font-bold tracking-tight text-[#172321] sm:text-2xl">
+            A clearer way to shop Computer Village.
+          </h3>
+
+          <p className="mt-3 max-w-3xl text-sm leading-7 text-[#687570]">
+            You can contact a participating business and arrange to visit
+            its shop, or ask IDEYCV to help coordinate your purchase and
+            delivery. Optional installation, repairs and extra accessories
+            are discussed and agreed separately before any work begins.
+          </p>
+
+          <p className="mt-3 max-w-3xl text-xs leading-6 text-[#89948F]">
+            Product availability, final prices, warranty coverage and
+            dispatch arrangements must be confirmed before an order is
+            placed. Any additional service or charge requires your approval.
+          </p>
+
+          <Link
+            href="#contact"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#008F84] hover:text-[#006F67]"
+          >
+            Speak to our team <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

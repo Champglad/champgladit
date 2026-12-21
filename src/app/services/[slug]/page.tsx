@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -93,7 +94,7 @@ export async function generateMetadata({
   const service = services[slug as ServiceSlug];
 
   return {
-    title: `${service.title} | Champglad ICT Services Limited`,
+    title: `${service.title} | IDEYCV`,
     description: service.intro,
   };
 }
@@ -113,14 +114,19 @@ export default async function ServicePage({
     <main className="min-h-screen bg-white text-[#0B0F12]">
       <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-8">
-          <Link href="/#home" className="flex items-center gap-2">
+          <Link
+            href="/#home"
+            className="flex items-center gap-2"
+            aria-label="IDEYCV home"
+          >
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#00B3A4] text-lg font-black text-white">
-              C
+              I
             </span>
             <span className="text-lg font-extrabold tracking-tight">
-              CHAMPGLAD<span className="text-[#00B3A4]">TECH</span>
+              IDEY<span className="text-[#00B3A4]">CV</span>
             </span>
           </Link>
+
           <Link
             href="/#contact"
             className="rounded-lg bg-[#00B3A4] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#009688]"
@@ -138,15 +144,19 @@ export default async function ServicePage({
           >
             ← All services
           </Link>
+
           <p className="mt-12 text-sm font-bold tracking-[0.2em] text-[#45D8CA]">
             {service.number} · {service.tag}
           </p>
+
           <h1 className="mt-5 max-w-4xl text-4xl font-black tracking-tight sm:text-6xl">
             {service.title}
           </h1>
+
           <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-300">
             {service.intro}
           </p>
+
           <Link
             href={service.href}
             className="mt-10 inline-flex rounded-lg bg-[#00B3A4] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#009688]"
@@ -161,9 +171,11 @@ export default async function ServicePage({
           <p className="text-xs font-bold tracking-[0.2em] text-[#009E92]">
             HOW WE CAN HELP
           </p>
+
           <h2 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">
             Practical support for your technology needs.
           </h2>
+
           <p className="mt-6 leading-8 text-gray-600">
             {service.description}
           </p>
@@ -171,6 +183,7 @@ export default async function ServicePage({
 
         <div className="rounded-2xl border border-gray-200 p-7 sm:p-9">
           <h2 className="text-xl font-bold">Service areas</h2>
+
           <ul className="mt-6 space-y-4">
             {service.offerings.map((item) => (
               <li key={item} className="flex gap-3 leading-7 text-gray-700">
@@ -186,23 +199,29 @@ export default async function ServicePage({
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 rounded-2xl border border-gray-200 bg-white p-8 sm:flex-row sm:items-center sm:p-10">
           <div>
             <h2 className="text-2xl font-black">Have a requirement?</h2>
+
             <p className="mt-2 max-w-xl leading-7 text-gray-600">
               Tell us what you need. We can discuss the scope, availability and
               appropriate next steps.
             </p>
           </div>
+
           <Link
             href="/#contact"
             className="inline-flex shrink-0 justify-center rounded-lg bg-[#0B0F12] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#009E92]"
           >
-            Contact CHAMPGLADTECH →
+            Contact IDEYCV →
           </Link>
         </div>
       </section>
 
       <footer className="bg-[#080C0E] px-6 py-8 text-sm text-gray-400">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 sm:flex-row">
-          <p>© 2026 Champglad ICT Services Limited. All rights reserved.</p>
+          <p>
+            © 2026 IDEYCV. All rights reserved. Operated by Champglad ICT
+            Services Limited.
+          </p>
+
           <Link href="/#home" className="hover:text-[#45D8CA]">
             Back to homepage ↑
           </Link>

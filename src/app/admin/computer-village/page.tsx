@@ -8,7 +8,7 @@ import HubModeration from "@/components/HubModeration";
 export const instant = false;
 
 export const metadata = {
-  title: "Computer Village Hub Moderation",
+  title: "IDEYCV | Computer Village Hub Moderation",
   robots: { index: false, follow: false },
 };
 
@@ -166,7 +166,7 @@ export default async function ComputerVillageModerationPage() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-5 py-5">
           <div>
             <p className="text-xs font-bold tracking-[0.18em] text-[#009E92]">
-              CHAMPGLADTECH · ADMINISTRATION
+              IDEYCV · ADMINISTRATION
             </p>
 
             <h1 className="mt-1 text-2xl font-black sm:text-3xl">

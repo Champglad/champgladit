@@ -16,18 +16,18 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://champgladtech.com"),
   title: {
-    default: "CHAMPGLAD ICT SERVICES LIMITED",
-    template: "%s | CHAMPGLAD ICT SERVICES LIMITED",
+    default: "IDEYCV | Computer Village",
+    template: "%s | IDEYCV",
   },
   description:
-    "Your Trusted Partner for ICT Solutions and Digital Services. Explore technology products, professional repairs, software solutions, and IT services from Champglad ICT Services Limited.",
-  applicationName: "CHAMPGLAD ICT SERVICES LIMITED",
+    "IDEYCV connects people with businesses, technology products, services and opportunities in Computer Village, Ikeja, Lagos.",
+  applicationName: "IDEYCV",
   openGraph: {
-    title: "CHAMPGLAD ICT SERVICES LIMITED",
+    title: "IDEYCV | Computer Village",
     description:
-      "Your Trusted Partner for ICT Solutions and Digital Services.",
+      "Discover businesses, technology products, services and opportunities in Computer Village, Ikeja, Lagos.",
     url: "https://champgladtech.com",
-    siteName: "CHAMPGLAD ICT SERVICES LIMITED",
+    siteName: "IDEYCV",
     locale: "en_NG",
     type: "website",
   },
